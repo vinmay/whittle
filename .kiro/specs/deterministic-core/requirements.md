@@ -1,4 +1,4 @@
-# Requirements — Deterministic Core
+# Requirements Document
 
 ## Introduction
 
@@ -26,13 +26,13 @@ object. It does not cover fault injection, invariants, shrinking, or the CLI.
 
 ## Requirements
 
-### Requirement 1 — Virtual clock
+### Requirement 1: Virtual clock
 
-**User story:** As an engineer testing a system with 30-second election
+**User Story:** As an engineer testing a system with 30-second election
 timeouts, I want time to be virtual, so that a run covering minutes of simulated
 time completes in milliseconds of real time.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. WHEN a simulation starts THEN the virtual clock SHALL read 0.
 2. WHEN the simulation loop pops an event scheduled at time `t` THEN the clock
@@ -47,13 +47,13 @@ time completes in milliseconds of real time.
 6. THE clock SHALL NOT read `time`, `time.monotonic`, `datetime`, or any other
    real-time source.
 
-### Requirement 2 — Deterministic event queue
+### Requirement 2: Deterministic event queue
 
-**User story:** As an engineer replaying a failing run, I want event ordering to
+**User Story:** As an engineer replaying a failing run, I want event ordering to
 depend only on scheduled time and insertion order, so that two runs of the same
 seed dispatch events in exactly the same sequence.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. WHEN an event is enqueued THEN the queue SHALL assign it the next sequence
    number from a monotonically increasing counter starting at 0.
@@ -68,13 +68,13 @@ seed dispatch events in exactly the same sequence.
    than an error.
 6. THE queue SHALL retain a record of every popped event for trace rendering.
 
-### Requirement 3 — Node contract
+### Requirement 3: Node contract
 
-**User story:** As an engineer writing a system under test, I want a small,
+**User Story:** As an engineer writing a system under test, I want a small,
 explicit contract, so that my nodes cannot accidentally introduce
 non-determinism.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. THE library SHALL define a `Node` base class with `__init__(self, node_id)`,
    `on_start(ctx)`, `on_message(ctx, sender, message)`, and `on_timer(ctx, name)`.
@@ -90,13 +90,13 @@ non-determinism.
    report the exception together with the seed and the step number at which it
    occurred.
 
-### Requirement 4 — Context API
+### Requirement 4: Context API
 
-**User story:** As an engineer writing a node, I want a single object through
+**User Story:** As an engineer writing a node, I want a single object through
 which all outside interaction flows, so that determinism is enforced by
 construction rather than by discipline.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. THE `Context` object SHALL expose `now`, `send(to, msg)`,
    `set_timer(name, delay_ms)`, `cancel_timer(name)`, `random()`,
@@ -124,13 +124,13 @@ construction rather than by discipline.
 12. WHERE a node holds state in instance attributes rather than the durable
     store, THAT state SHALL be treated as volatile and lost on crash.
 
-### Requirement 5 — Simulation loop
+### Requirement 5: Simulation loop
 
-**User story:** As an engineer running a simulation, I want a single-threaded
+**User Story:** As an engineer running a simulation, I want a single-threaded
 loop with a bounded step count, so that a buggy system under test cannot hang my
 test suite.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. WHEN `run(seed, nodes, workload, invariants, max_steps)` is called THEN the
    runtime SHALL call `on_start` for every node in sorted node-identifier order
@@ -148,13 +148,13 @@ test suite.
 7. THE loop SHALL iterate node collections in sorted identifier order at every
    point where iteration order could affect enqueue order.
 
-### Requirement 6 — Byte-identical reproducibility
+### Requirement 6: Byte-identical reproducibility
 
-**User story:** As an engineer who received a seed in a bug report, I want the
+**User Story:** As an engineer who received a seed in a bug report, I want the
 seed alone to reproduce the run exactly, so that the seed is a complete bug
 report.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. WHEN the same seed is run twice with the same nodes and workload THEN the two
    trace outputs SHALL be byte-identical.
@@ -170,12 +170,12 @@ report.
    byte-identical trace output, and that test SHALL run in continuous
    integration on every commit.
 
-### Requirement 7 — Workload driving
+### Requirement 7: Workload driving
 
-**User story:** As an engineer testing a system, I want to drive client
+**User Story:** As an engineer testing a system, I want to drive client
 activity, so that a run does something rather than idling after start-up.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. THE `run` function SHALL accept an optional workload callable invoked with a
    context at the start of the run to seed initial events.

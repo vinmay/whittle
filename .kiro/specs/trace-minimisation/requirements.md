@@ -1,4 +1,4 @@
-# Requirements — Trace Minimisation
+# Requirements Document — Trace Minimisation
 
 ## Introduction
 
@@ -24,12 +24,12 @@ This spec covers `shrink.py` and `trace.py`.
 
 ## Requirements
 
-### Requirement 1 — Shrinking algorithm
+### Requirement 1: Shrinking algorithm
 
-**User story:** As an engineer holding a failing seed, I want the tool to remove
+**User Story:** As an engineer holding a failing seed, I want the tool to remove
 every fault that is not needed, so that I am left with the minimum reproduction.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. THE shrinker SHALL accept a seed, a failing `FaultSchedule`, and a run
    function, and SHALL return a minimised `FaultSchedule`.
@@ -49,12 +49,12 @@ every fault that is not needed, so that I am left with the minimum reproduction.
 8. THE shrinker SHALL use naive one-at-a-time removal, and SHALL NOT implement
    binary partitioning unless measurement shows naive removal is too slow.
 
-### Requirement 2 — Bounding the work
+### Requirement 2: Bounding the work
 
-**User story:** As an engineer, I want shrinking to finish in seconds, so that it
+**User Story:** As an engineer, I want shrinking to finish in seconds, so that it
 fits inside an interactive edit-run loop.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. THE shrinker SHALL accept a maximum number of candidate runs and SHALL stop
    when it is reached, returning the best schedule found so far.
@@ -69,13 +69,13 @@ fits inside an interactive edit-run loop.
 6. SHRINKING a schedule of roughly 300 faults SHALL complete in under 30 seconds
    for a bundled example.
 
-### Requirement 3 — Single-pass mode
+### Requirement 3: Single-pass mode
 
-**User story:** As an engineer shrinking a slow system under test, I want a
+**User Story:** As an engineer shrinking a slow system under test, I want a
 faster reduction that gives up on full minimality, so that I get a smaller
 reproduction without waiting for a fixpoint.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. THE shrinker SHALL support a single-pass mode that attempts each removal once
    and does not iterate to a fixpoint.
@@ -85,12 +85,12 @@ reproduction without waiting for a fixpoint.
    behaviour; shrinking SHALL NOT be made optional or removable, since it is the
    capability the project is built around.
 
-### Requirement 4 — Trace rendering
+### Requirement 4: Trace rendering
 
-**User story:** As an engineer reading a minimised failure, I want a few
+**User Story:** As an engineer reading a minimised failure, I want a few
 readable lines, so that I understand the bug without reading a log.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. THE renderer SHALL emit one line per dispatched step containing the virtual
    time, the step number, the event kind, the participating node identifiers, and
@@ -109,12 +109,12 @@ readable lines, so that I understand the bug without reading a log.
 8. THE rendering of a given run SHALL be byte-identical across machines and
    operating systems.
 
-### Requirement 5 — Before-and-after reporting
+### Requirement 5: Before-and-after reporting
 
-**User story:** As an engineer who has just shrunk a failing run, I want to see
+**User Story:** As an engineer who has just shrunk a failing run, I want to see
 the size of the reduction, so that I know how much of the original run was noise.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. WHEN shrinking completes THEN the tool SHALL report the fault count before and
    after, and the step count before and after.
@@ -124,12 +124,12 @@ the size of the reduction, so that I know how much of the original run was noise
 4. THE minimised schedule SHALL be writable to a file and re-runnable from that
    file without the original run.
 
-### Requirement 6 — Correctness guarantees
+### Requirement 6: Correctness guarantees
 
-**User story:** As an engineer trusting a minimised reproduction, I want to know
+**User Story:** As an engineer trusting a minimised reproduction, I want to know
 what it does and does not guarantee, so that I am not misled.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. THE documentation SHALL state that shrinking is greedy and finds a local
    minimum, not a global one.

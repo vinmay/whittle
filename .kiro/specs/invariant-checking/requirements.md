@@ -1,4 +1,4 @@
-# Requirements — Invariant Checking
+# Requirements Document — Invariant Checking
 
 ## Introduction
 
@@ -21,12 +21,12 @@ driver that turns "run one seed" into "find a failing seed".
 
 ## Requirements
 
-### Requirement 1 — Defining invariants
+### Requirement 1: Defining invariants
 
-**User story:** As an engineer, I want to express a safety property in a few
+**User Story:** As an engineer, I want to express a safety property in a few
 lines, so that writing invariants is not a barrier to using the tool.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. THE library SHALL provide an `Invariant` type constructed from a name and a
    predicate callable.
@@ -42,12 +42,12 @@ lines, so that writing invariants is not a barrier to using the tool.
 7. WHERE a node is currently crashed, THE view SHALL still expose that node's
    durable store, so invariants can reason about durability.
 
-### Requirement 2 — Evaluation
+### Requirement 2: Evaluation
 
-**User story:** As an engineer, I want invariants checked after every event, so
+**User Story:** As an engineer, I want invariants checked after every event, so
 that the failure is reported at the earliest step it is observable.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. WHEN a step completes THEN every registered invariant SHALL be evaluated
    before the next event is popped.
@@ -66,12 +66,12 @@ that the failure is reported at the earliest step it is observable.
    support evaluating a subset of invariants at a configurable stride for
    expensive predicates.
 
-### Requirement 3 — Failure reporting
+### Requirement 3: Failure reporting
 
-**User story:** As an engineer reading a failure, I want the seed, the invariant,
+**User Story:** As an engineer reading a failure, I want the seed, the invariant,
 the step, and the fault schedule, so that I can reproduce and then shrink it.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. THE `Failure` result SHALL carry the seed, the violated invariant's name, the
    step number, the virtual time, the recorded `FaultSchedule`, and the queue
@@ -85,12 +85,12 @@ the step, and the fault schedule, so that I can reproduce and then shrink it.
 5. THE `Failure` SHALL expose the node states at the moment of violation in a
    rendered, deterministic form.
 
-### Requirement 4 — Failure signatures
+### Requirement 4: Failure signatures
 
-**User story:** As the shrinker, I want to know whether a candidate run failed
+**User Story:** As the shrinker, I want to know whether a candidate run failed
 the same way as the original, so that I do not shrink toward a different bug.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. THE library SHALL provide `failed_same_way(original, candidate)` returning
    true only WHEN both are failures AND their failure signatures are equal.
@@ -104,12 +104,12 @@ the same way as the original, so that I do not shrink toward a different bug.
    fault count, so that a shorter run failing the same way still matches.
 6. A step-limited result SHALL NOT match any failure signature.
 
-### Requirement 5 — Seed sweeps
+### Requirement 5: Seed sweeps
 
-**User story:** As an engineer, I want to run a thousand seeds and be told which
+**User Story:** As an engineer, I want to run a thousand seeds and be told which
 one broke, so that finding the bug is one command.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. THE library SHALL provide a sweep function taking a seed range, a node
    factory mapping, a workload, invariants, and a fault policy.

@@ -1,4 +1,4 @@
-# Requirements — Fault Injection
+# Requirements Document
 
 ## Introduction
 
@@ -29,12 +29,12 @@ This spec covers `network.py` and `faults.py`.
 
 ## Requirements
 
-### Requirement 1 — Fault policy configuration
+### Requirement 1: Fault policy configuration
 
-**User story:** As an engineer, I want to configure how hostile the simulated
+**User Story:** As an engineer, I want to configure how hostile the simulated
 network is, so that I can tune between finding rare bugs and keeping runs short.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. THE library SHALL provide a `FaultPolicy` value type with fields for drop
    probability, delay probability, delay bounds, duplicate probability,
@@ -48,13 +48,13 @@ network is, so that I can tune between finding rare bugs and keeping runs short.
    an inverted bound pair THEN construction SHALL raise `InvalidPolicyError`.
 5. THE policy SHALL be a frozen value type so that it cannot drift mid-run.
 
-### Requirement 2 — Message faults
+### Requirement 2: Message faults
 
-**User story:** As an engineer, I want messages to be dropped, delayed,
+**User Story:** As an engineer, I want messages to be dropped, delayed,
 reordered, and duplicated, so that my system is tested against the network
 behaviours that cause real bugs.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. WHEN a node calls `ctx.send` THEN the network SHALL evaluate the fault policy
    against the seeded RNG exactly once for that send.
@@ -73,12 +73,12 @@ behaviours that cause real bugs.
 7. THE number of RNG draws per send SHALL depend only on the decisions taken and
    SHALL be identical between two runs of the same seed.
 
-### Requirement 3 — Partitions
+### Requirement 3: Partitions
 
-**User story:** As an engineer testing consensus, I want the network to split
+**User Story:** As an engineer testing consensus, I want the network to split
 into groups that cannot talk to each other, so that split-brain bugs surface.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. WHEN a partition is decided THEN the node set SHALL be split into two
    disjoint groups whose membership is drawn deterministically from the seeded
@@ -94,12 +94,12 @@ into groups that cannot talk to each other, so that split-brain bugs surface.
 6. WHERE a partition is active, messages already in flight across the boundary
    SHALL be dropped at delivery time, not at send time.
 
-### Requirement 4 — Crash and restart
+### Requirement 4: Crash and restart
 
-**User story:** As an engineer, I want nodes to crash and rejoin, so that bugs
+**User Story:** As an engineer, I want nodes to crash and rejoin, so that bugs
 in state durability surface.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. WHEN a crash is decided for a node THEN the node's volatile state SHALL be
    discarded, its pending timers SHALL be cancelled, and its `running` flag SHALL
@@ -116,12 +116,12 @@ in state durability surface.
    recorded with the node identifier and the virtual time.
 7. THE runtime SHALL NOT crash a node that is already crashed.
 
-### Requirement 5 — Clock skew (stretch)
+### Requirement 5: Clock skew (stretch)
 
-**User story:** As an engineer, I want per-node clock offsets, so that
+**User Story:** As an engineer, I want per-node clock offsets, so that
 timeout-based logic is tested against disagreeing clocks.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. WHERE clock skew is enabled in the policy, EACH node SHALL be assigned a
    fixed offset drawn deterministically at run start.
@@ -134,12 +134,12 @@ timeout-based logic is tested against disagreeing clocks.
 5. THIS requirement is optional; no bundled example depends on clock skew to
    surface its bug.
 
-### Requirement 6 — Fault schedule recording
+### Requirement 6: Fault schedule recording
 
-**User story:** As an engineer receiving a failing run, I want the exact list of
+**User Story:** As an engineer receiving a failing run, I want the exact list of
 applied faults, so that the failure can be replayed and shrunk.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. WHEN any fault is applied THEN it SHALL be appended to the run's
    `FaultSchedule` in application order.
@@ -155,12 +155,12 @@ applied faults, so that the failure can be replayed and shrunk.
 6. THE `FaultSchedule` SHALL be immutable; every mutation operation SHALL return
    a new schedule.
 
-### Requirement 7 — Schedule-driven replay
+### Requirement 7: Schedule-driven replay
 
-**User story:** As the shrinker, I want to re-run a seed with a modified fault
+**User Story:** As the shrinker, I want to re-run a seed with a modified fault
 schedule, so that I can test whether a fault is necessary for the failure.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. THE `run` function SHALL accept an optional explicit `FaultSchedule`.
 2. WHERE an explicit schedule is supplied, THE network SHALL take every fault
@@ -179,12 +179,12 @@ schedule, so that I can test whether a fault is necessary for the failure.
 7. THE matching of a recorded fault to a decision point SHALL depend only on
    deterministic run-position data and SHALL NOT depend on object identity.
 
-### Requirement 8 — Fault injection determinism
+### Requirement 8: Fault injection determinism
 
-**User story:** As an engineer, I want fault injection to preserve the core
+**User Story:** As an engineer, I want fault injection to preserve the core
 determinism guarantee, so that seeds remain complete bug reports.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. WHEN a seeded run with drops, delays, and a partition is executed twice THEN
    both runs SHALL produce byte-identical trace output.

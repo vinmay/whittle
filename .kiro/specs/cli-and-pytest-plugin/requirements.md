@@ -1,4 +1,4 @@
-# Requirements — CLI and pytest Plugin
+# Requirements Document — CLI and pytest Plugin
 
 ## Introduction
 
@@ -18,12 +18,12 @@ This spec covers `cli.py` and `pytest_plugin.py`.
 
 ## Requirements
 
-### Requirement 1 — Simulation module discovery
+### Requirement 1: Simulation module discovery
 
-**User story:** As a user, I want to point the CLI at a directory and have it
+**User Story:** As a user, I want to point the CLI at a directory and have it
 work, so that there is no configuration step.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. THE CLI SHALL accept either a module path or a directory path as its target.
 2. WHERE a directory is given, THE CLI SHALL import `sim.py` from that directory.
@@ -36,12 +36,12 @@ work, so that there is no configuration step.
    status.
 6. THE CLI SHALL NOT execute arbitrary code beyond importing the target module.
 
-### Requirement 2 — `whittle run`
+### Requirement 2: `whittle run`
 
-**User story:** As a user, I want one command that sweeps seeds and tells me
+**User Story:** As a user, I want one command that sweeps seeds and tells me
 which one broke, so that finding a bug is a single step.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. THE CLI SHALL provide `whittle run <target>` accepting `--seeds`,
    `--start-seed`, `--max-steps`, `--policy`, `--exhaustive`, and `--quiet`.
@@ -56,12 +56,12 @@ which one broke, so that finding a bug is a single step.
 7. WHERE `--exhaustive` is given, THE CLI SHALL report every distinct failure
    signature with its lowest failing seed.
 
-### Requirement 3 — `whittle replay`
+### Requirement 3: `whittle replay`
 
-**User story:** As a user holding a seed from a bug report, I want to reproduce
+**User Story:** As a user holding a seed from a bug report, I want to reproduce
 the run exactly, so that the seed is a complete reproduction.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. THE CLI SHALL provide `whittle replay <target> <seed>` accepting
    `--schedule`, `--compact`, and `--max-steps`.
@@ -75,12 +75,12 @@ the run exactly, so that the seed is a complete reproduction.
 6. WHERE `--compact` is given, THE trace SHALL show only fault-bearing steps and
    their surrounding window.
 
-### Requirement 4 — `whittle shrink`
+### Requirement 4: `whittle shrink`
 
-**User story:** As a user holding a failing seed, I want the minimum
+**User Story:** As a user holding a failing seed, I want the minimum
 reproduction, so that I can read the bug rather than a log.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. THE CLI SHALL provide `whittle shrink <target> <seed>` accepting `--out`,
    `--max-runs`, `--budget`, and `--single-pass`.
@@ -96,12 +96,12 @@ reproduction, so that I can read the bug rather than a log.
    and exit with a non-zero status rather than shrinking nothing.
 7. THE command SHALL show live progress with the fault count falling.
 
-### Requirement 5 — CLI ergonomics
+### Requirement 5: CLI ergonomics
 
-**User story:** As a first-time user, I want the tool to be legible without
+**User Story:** As a first-time user, I want the tool to be legible without
 reading documentation, so that the first thirty seconds go well.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. THE CLI SHALL print usage when invoked with no arguments and exit with status
    0.
@@ -117,13 +117,13 @@ reading documentation, so that the first thirty seconds go well.
    piped output and `diff` comparisons stay byte-identical.
 7. THE CLI SHALL print `whittle <version>` for `--version`.
 
-### Requirement 6 — pytest plugin
+### Requirement 6: pytest plugin
 
-**User story:** As an engineer with an existing test suite, I want simulation runs
+**User Story:** As an engineer with an existing test suite, I want simulation runs
 to be ordinary tests, so that they run in continuous integration alongside
 everything else.
 
-#### Acceptance criteria
+### Acceptance Criteria
 
 1. THE plugin SHALL provide a `@whittle.simulate(seeds=N)` decorator that turns a
    test function into a seed sweep.
